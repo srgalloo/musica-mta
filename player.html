@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>cargando</title>
+<style>html,body,#p{margin:0;width:100%;height:100%;overflow:hidden;background:#000}</style>
+</head>
+<body>
+<div id="p"></div>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const q = new URLSearchParams(location.search);
+function onYouTubeIframeAPIReady() {
+    new YT.Player('p', {
+        width: '100%', height: '100%',
+        videoId: q.get('v'),
+        playerVars: { autoplay: 1, start: Number(q.get('t')) || 0, origin: location.origin },
+        events: {
+            onReady: e => { e.target.unMute(); e.target.setVolume(100); e.target.playVideo(); },
+            onStateChange: e => {
+                if (e.data === YT.PlayerState.ENDED) document.title = 'ended';
+                if (e.data === YT.PlayerState.PLAYING) document.title = 'sonando';
+            },
+            onError: () => { document.title = 'error'; }
+        }
+    });
+}
+</script>
+</body>
+</html>
